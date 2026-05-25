@@ -3,6 +3,7 @@
 #include "easygame.h"
 #include "ui_easygame.h"
 #include "mediumgame.h"
+#include "hardgame.h"
 
 ChooseWindow::ChooseWindow(QWidget *parent) :
     QMainWindow(parent),
@@ -30,6 +31,15 @@ void ChooseWindow::on_MiddleButton_clicked()
     MediumGame *mediumgame=new MediumGame();
     mediumgame->setAttribute(Qt::WA_DeleteOnClose);
     mediumgame->show();
+    this->hide();
+}
+
+
+void ChooseWindow::on_HardButton_clicked()
+{
+    HardGame *hardgame=new HardGame();
+    hardgame->setAttribute(Qt::WA_DeleteOnClose);
+    hardgame->show();
     this->hide();
 }
 

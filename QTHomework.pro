@@ -9,6 +9,7 @@ CONFIG += c++17
 SOURCES += \
     choosewindow.cpp \
     easygame.cpp \
+    hardgame.cpp \
     main.cpp \
     mainwindow.cpp \
     mediumgame.cpp
@@ -16,12 +17,14 @@ SOURCES += \
 HEADERS += \
     choosewindow.h \
     easygame.h \
+    hardgame.h \
     mainwindow.h \
     mediumgame.h
 
 FORMS += \
     choosewindow.ui \
     easygame.ui \
+    hardgame.ui \
     mainwindow.ui \
     mediumgame.ui
 

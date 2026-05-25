@@ -22,6 +22,8 @@ private slots:
 
     void on_MiddleButton_clicked();
 
+    void on_HardButton_clicked();
+
 private:
     Ui::ChooseWindow *ui;
 };
