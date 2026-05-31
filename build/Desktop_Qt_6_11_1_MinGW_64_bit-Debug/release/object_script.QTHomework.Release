@@ -1,0 +1,13 @@
+release/choosewindow.o
+release/easygame.o
+release/event.o
+release/hardgame.o
+release/main.o
+release/mainwindow.o
+release/mediumgame.o
+release/moc_choosewindow.o
+release/moc_easygame.o
+release/moc_event.o
+release/moc_hardgame.o
+release/moc_mainwindow.o
+release/moc_mediumgame.o

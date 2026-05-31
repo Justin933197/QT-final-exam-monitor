@@ -2,8 +2,12 @@
 #include "ui_easygame.h"
 #include<QDebug>
 #include <QMessageBox>
+#include <QRandomGenerator>
+#include "event.h"
+#include "ui_event.h"
 
-
+int index;
+int gradeloss=0;
 EasyGame::EasyGame(QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::EasyGame)
@@ -21,6 +25,10 @@ EasyGame::EasyGame(QWidget *parent)
     //启动定时器，每 100 毫秒（0.1秒）触发一次 timeout 信号
     m_timer->start(100);
 
+    event_timer = new QTimer();
+    connect(event_timer,&QTimer::timeout,this,&EasyGame::updateEvent);
+    event_timer->start(10000); //event信号间隔时间10秒
+
     int initial_value=50;
     ui->subject1->setValue(initial_value);
     ui->subject2->setValue(initial_value);
@@ -33,23 +41,35 @@ EasyGame::~EasyGame()
     delete ui;
 }
 
+void EasyGame::updateEvent(){
+    index = QRandomGenerator::global()->bounded(0, 2);
+    //ui->eventContent->setText(contents[index]);
+    Event *ev=new Event(this);
+    ev->setAttribute(Qt::WA_DeleteOnClose);
+    ev->show();
+    ev->ui->event_content->setText(contents[index]);
+}
+
 void EasyGame::updateTimeline(){
+    int p1=ui->subject1->value();
+    int p2=ui->subject2->value();
+    int p3=ui->subject3->value();
+    int p4=ui->subject4->value();
+    int mood=ui->mood_value->value();
+
     m_remainingTime-=0.1;
     if(m_remainingTime<=0){
         m_remainingTime=0;
         m_timer->stop();// 时间到了，停止定时器
         //关闭整个界面，变灰无法使用
+        double dd = (p1+p2+p3+p4)/4+gradeloss;
         this->setEnabled(false);
-        QMessageBox::information(this, "注意","复习时间到了！");
+        QMessageBox::information(this, "注意",QString("复习时间到了！\n您的得分是%1").arg(dd,0,'f',2));
         this->close();
         return;
 
     }
-    int p1=ui->subject1->value();
-    double p2=ui->subject2->value();
-    int p3=ui->subject3->value();
-    int p4=ui->subject4->value();
-    int mood=ui->mood_value->value();
+
     if (my_delay1>0){
         my_delay1-=0.1;
     }
@@ -197,3 +217,30 @@ void EasyGame::on_review4_clicked()
     ui->mood_value->setValue(current_mood);
 }
 
+void EasyGame::onGreenClicked(){
+    int cur_mood = ui->mood_value->value();
+    int cur_luck = ui->lucky_value->value();
+
+
+    cur_mood += Ymoodchange[index];
+    cur_luck += Yluckchange[index];
+    m_remainingTime+=Ytimechange[index];
+    gradeloss+=Ygradechange[index];
+
+    ui->mood_value->setValue(cur_mood);
+    ui->lucky_value->setValue(cur_luck);
+}
+
+void EasyGame::onRedClicked(){
+    int cur_mood = ui->mood_value->value();
+    int cur_luck = ui->lucky_value->value();
+
+
+    cur_mood += Nmoodchange[index];
+    cur_luck += Nluckchange[index];
+    m_remainingTime+=Ntimechange[index];
+    gradeloss+=Ngradechange[index];
+
+    ui->mood_value->setValue(cur_mood);
+    ui->lucky_value->setValue(cur_luck);
+}

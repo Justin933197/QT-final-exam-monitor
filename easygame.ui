@@ -180,7 +180,9 @@
      <item>
       <widget class="QLabel" name="luck">
        <property name="styleSheet">
-        <string notr="true">font: 20pt &quot;MingLiU_MSCS-ExtB&quot;;</string>
+        <string notr="true">font: 20pt &quot;MingLiU_MSCS-ExtB&quot;;
+color: rgb(121, 121, 121);
+</string>
        </property>
        <property name="text">
         <string>幸运值</string>
@@ -202,14 +204,15 @@
       <x>9</x>
       <y>40</y>
       <width>571</width>
-      <height>24</height>
+      <height>31</height>
      </rect>
     </property>
     <layout class="QHBoxLayout" name="horizontalLayout_6">
      <item>
       <widget class="QLabel" name="mood">
        <property name="styleSheet">
-        <string notr="true">font: 20pt &quot;MingLiU_MSCS-ExtB&quot;;</string>
+        <string notr="true">font: 20pt &quot;MingLiU_MSCS-ExtB&quot;;
+color: rgb(121, 121, 121);</string>
        </property>
        <property name="text">
         <string>心情值</string>
@@ -238,6 +241,64 @@
    <property name="styleSheet">
     <string notr="true">background-color: rgb(255, 255, 0);</string>
    </property>
+   <widget class="QWidget" name="layoutWidget">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>20</y>
+      <width>211</width>
+      <height>251</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_2">
+     <item>
+      <widget class="QWidget" name="widget_4" native="true">
+       <property name="styleSheet">
+        <string notr="true">color: rgb(54, 54, 54);</string>
+       </property>
+       <widget class="QWidget" name="event1" native="true">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>40</y>
+          <width>209</width>
+          <height>122</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">color: rgb(54, 54, 54);</string>
+        </property>
+        <widget class="QLabel" name="eventContent">
+         <property name="geometry">
+          <rect>
+           <x>30</x>
+           <y>20</y>
+           <width>151</width>
+           <height>41</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>TextLabel</string>
+         </property>
+        </widget>
+        <widget class="QPushButton" name="eventButton">
+         <property name="geometry">
+          <rect>
+           <x>30</x>
+           <y>63</y>
+           <width>81</width>
+           <height>41</height>
+          </rect>
+         </property>
+         <property name="text">
+          <string>1</string>
+         </property>
+        </widget>
+       </widget>
+      </widget>
+     </item>
+    </layout>
+   </widget>
   </widget>
   <widget class="QWidget" name="layoutWidget">
    <property name="geometry">
