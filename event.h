@@ -3,6 +3,8 @@
 
 #include <QDialog>
 class EasyGame;
+class MediumGame;
+class HardGame;
 namespace Ui {
 class Event;
 }
@@ -12,7 +14,7 @@ class Event : public QDialog
     Q_OBJECT
 
 public:
-    explicit Event(EasyGame *somegame=nullptr,QWidget *parent = nullptr);
+    explicit Event(EasyGame *easygame,MediumGame *mediumgame,HardGame *hardgame,QWidget *parent = nullptr);
     ~Event();
     Ui::Event *ui;
 

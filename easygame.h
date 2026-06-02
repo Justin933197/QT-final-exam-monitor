@@ -35,6 +35,8 @@ public slots:
     void onRedClicked();
 
 private:
+    int index;
+    int gradeloss=0;
     Ui::EasyGame *ui;
     QTimer *m_timer;
     QTimer *event_timer;
@@ -56,7 +58,7 @@ private:
 
     int Nmoodchange[3] = {-30,0,0};
     int Nluckchange[3] = {0,0,20};
-    int Ngradechange[3] = {0,-5,0};
+    int Ngradechange[3] = {0,-20,0};
     int Ntimechange[3] = {0,0,0};
 
 

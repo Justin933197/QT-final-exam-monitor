@@ -23,7 +23,7 @@ class Ui_Event
 {
 public:
     QLabel *event_content;
-    QWidget *widget;
+    QWidget *layoutWidget;
     QHBoxLayout *horizontalLayout;
     QPushButton *green;
     QPushButton *red;
@@ -36,19 +36,19 @@ public:
         event_content = new QLabel(Event);
         event_content->setObjectName("event_content");
         event_content->setGeometry(QRect(50, 40, 301, 181));
-        widget = new QWidget(Event);
-        widget->setObjectName("widget");
-        widget->setGeometry(QRect(30, 250, 341, 26));
-        horizontalLayout = new QHBoxLayout(widget);
+        layoutWidget = new QWidget(Event);
+        layoutWidget->setObjectName("layoutWidget");
+        layoutWidget->setGeometry(QRect(30, 250, 341, 26));
+        horizontalLayout = new QHBoxLayout(layoutWidget);
         horizontalLayout->setObjectName("horizontalLayout");
         horizontalLayout->setContentsMargins(0, 0, 0, 0);
-        green = new QPushButton(widget);
+        green = new QPushButton(layoutWidget);
         green->setObjectName("green");
         green->setStyleSheet(QString::fromUtf8("background-color: rgb(0, 0, 120);"));
 
         horizontalLayout->addWidget(green);
 
-        red = new QPushButton(widget);
+        red = new QPushButton(layoutWidget);
         red->setObjectName("red");
         red->setStyleSheet(QString::fromUtf8("background-color: rgb(168, 0, 3);"));
 

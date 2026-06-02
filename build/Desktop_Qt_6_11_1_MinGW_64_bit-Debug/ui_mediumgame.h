@@ -27,8 +27,8 @@ public:
     QWidget *GameArea;
     QVBoxLayout *verticalLayout;
     QHBoxLayout *horizontalLayout_6;
-    QPushButton *review1_6;
-    QProgressBar *subject1_6;
+    QPushButton *review1;
+    QProgressBar *subject1;
     QHBoxLayout *horizontalLayout_2;
     QPushButton *review2;
     QProgressBar *subject2;
@@ -71,19 +71,19 @@ public:
         verticalLayout->setObjectName("verticalLayout");
         horizontalLayout_6 = new QHBoxLayout();
         horizontalLayout_6->setObjectName("horizontalLayout_6");
-        review1_6 = new QPushButton(GameArea);
-        review1_6->setObjectName("review1_6");
-        review1_6->setMinimumSize(QSize(0, 51));
-        review1_6->setStyleSheet(QString::fromUtf8("font: 28pt \"MingLiU_MSCS-ExtB\";"));
+        review1 = new QPushButton(GameArea);
+        review1->setObjectName("review1");
+        review1->setMinimumSize(QSize(0, 51));
+        review1->setStyleSheet(QString::fromUtf8("font: 28pt \"MingLiU_MSCS-ExtB\";"));
 
-        horizontalLayout_6->addWidget(review1_6);
+        horizontalLayout_6->addWidget(review1);
 
-        subject1_6 = new QProgressBar(GameArea);
-        subject1_6->setObjectName("subject1_6");
-        subject1_6->setMinimumSize(QSize(0, 31));
-        subject1_6->setValue(24);
+        subject1 = new QProgressBar(GameArea);
+        subject1->setObjectName("subject1");
+        subject1->setMinimumSize(QSize(0, 31));
+        subject1->setValue(24);
 
-        horizontalLayout_6->addWidget(subject1_6);
+        horizontalLayout_6->addWidget(subject1);
 
 
         verticalLayout->addLayout(horizontalLayout_6);
@@ -247,7 +247,7 @@ public:
     void retranslateUi(QDialog *MediumGame)
     {
         MediumGame->setWindowTitle(QCoreApplication::translate("MediumGame", "Dialog", nullptr));
-        review1_6->setText(QCoreApplication::translate("MediumGame", "\345\244\215\344\271\240", nullptr));
+        review1->setText(QCoreApplication::translate("MediumGame", "\345\244\215\344\271\240", nullptr));
         review2->setText(QCoreApplication::translate("MediumGame", "\345\244\215\344\271\240", nullptr));
         review3->setText(QCoreApplication::translate("MediumGame", "\345\244\215\344\271\240", nullptr));
         review4->setText(QCoreApplication::translate("MediumGame", "\345\244\215\344\271\240", nullptr));

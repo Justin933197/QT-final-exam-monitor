@@ -6,8 +6,8 @@
 #include "event.h"
 #include "ui_event.h"
 
-int index;
-int gradeloss=0;
+
+const int LUCKEFFECT = 10;
 EasyGame::EasyGame(QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::EasyGame)
@@ -42,9 +42,10 @@ EasyGame::~EasyGame()
 }
 
 void EasyGame::updateEvent(){
-    index = QRandomGenerator::global()->bounded(0, 2);
+    index = QRandomGenerator::global()->bounded(0, 3);
     //ui->eventContent->setText(contents[index]);
-    Event *ev=new Event(this);
+    Event *ev=new Event(this,nullptr,nullptr);
+    ev->setModal(true);
     ev->setAttribute(Qt::WA_DeleteOnClose);
     ev->show();
     ev->ui->event_content->setText(contents[index]);
@@ -56,13 +57,14 @@ void EasyGame::updateTimeline(){
     int p3=ui->subject3->value();
     int p4=ui->subject4->value();
     int mood=ui->mood_value->value();
-
+    int luck = ui->lucky_value->value();
     m_remainingTime-=0.1;
     if(m_remainingTime<=0){
         m_remainingTime=0;
         m_timer->stop();// 时间到了，停止定时器
         //关闭整个界面，变灰无法使用
-        double dd = (p1+p2+p3+p4)/4+gradeloss;
+        double luckchange = (luck-50)/50 * LUCKEFFECT;
+        double dd = (p1+p2+p3+p4)/4+gradeloss/4 + luckchange;
         this->setEnabled(false);
         QMessageBox::information(this, "注意",QString("复习时间到了！\n您的得分是%1").arg(dd,0,'f',2));
         this->close();

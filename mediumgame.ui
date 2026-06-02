@@ -30,7 +30,7 @@
     <item>
      <layout class="QHBoxLayout" name="horizontalLayout_6">
       <item>
-       <widget class="QPushButton" name="review1_6">
+       <widget class="QPushButton" name="review1">
         <property name="minimumSize">
          <size>
           <width>0</width>
@@ -46,7 +46,7 @@
        </widget>
       </item>
       <item>
-       <widget class="QProgressBar" name="subject1_6">
+       <widget class="QProgressBar" name="subject1">
         <property name="minimumSize">
          <size>
           <width>0</width>
