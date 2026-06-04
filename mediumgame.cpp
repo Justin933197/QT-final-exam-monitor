@@ -66,6 +66,7 @@ void MediumGame::updateTimeline()
         m_remainingTime = 0;
         m_timer->stop(); // 时间到了，停止定时器
         // 关闭整个界面，变灰无法使用
+        event_timer->stop();
         double luckchange = (luck-50)/50 * LUCKEFFECT;
         double dd = (p1+p2+p3+p4+p5+p6)/6+gradeloss/6 + luckchange;
         this->setEnabled(false);

@@ -25,10 +25,14 @@ Event::Event(EasyGame *easygame,MediumGame *mediumgame,HardGame *hardgame,QWidge
             &QPushButton::clicked,
             mediumgame,
             &MediumGame::onRedClicked);
-    /*connect(ui->green,
+    connect(ui->green,
             &QPushButton::clicked,
             hardgame,
-            &HardGame::onGreenClicked);*/
+            &HardGame::onGreenClicked);
+    connect(ui->red,
+            &QPushButton::clicked,
+            hardgame,
+            &HardGame::onRedClicked);
 }
 
 Event::~Event()
