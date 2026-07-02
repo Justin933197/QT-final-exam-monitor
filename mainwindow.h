@@ -19,6 +19,7 @@ public:
 
 private slots:
     void on_model1_clicked();
+    void on_model2_clicked();
 
 private:
     Ui::MainWindow *ui;

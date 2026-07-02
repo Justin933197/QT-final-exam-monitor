@@ -8,18 +8,27 @@ CONFIG += c++17
 
 SOURCES += \
     choosewindow.cpp \
+    customgame.cpp \
+    customsetupdialog.cpp \
     easygame.cpp \
+    gamestyle.cpp \
     hardgame.cpp \
     main.cpp \
     mainwindow.cpp \
-    mediumgame.cpp
+    mediumgame.cpp \
+    presetgamefeatures.cpp
 
 HEADERS += \
     choosewindow.h \
+    customgame.h \
+    customsetupdialog.h \
+    customtypes.h \
     easygame.h \
+    gamestyle.h \
     hardgame.h \
     mainwindow.h \
-    mediumgame.h
+    mediumgame.h \
+    presetgamefeatures.h
 
 FORMS += \
     choosewindow.ui \

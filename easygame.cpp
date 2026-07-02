@@ -1,5 +1,7 @@
 #include "easygame.h"
 #include "ui_easygame.h"
+#include "gamestyle.h"
+#include "presetgamefeatures.h"
 #include<QDebug>
 #include <QMessageBox>
 
@@ -10,6 +12,8 @@ EasyGame::EasyGame(QWidget *parent)
 {
     ui->setupUi(this);
     this->setWindowTitle("简单模式");
+    applyPresetGameLayout(this, tr("简单模式"), 4,
+                          tr("科目较少、初始掌握度较高，适合熟悉复习与遗忘机制。"));
     ui->TimeLine->setRange(0,100);
     ui->TimeLine->setValue(100);
     m_remainingTime=m_totalTime;
@@ -26,6 +30,7 @@ EasyGame::EasyGame(QWidget *parent)
     ui->subject2->setValue(initial_value);
     ui->subject3->setValue(initial_value);
     ui->subject4->setValue(initial_value);
+    m_features = new PresetGameFeatures(this, 4);
 }
 
 EasyGame::~EasyGame()
@@ -34,14 +39,16 @@ EasyGame::~EasyGame()
 }
 
 void EasyGame::updateTimeline(){
+    if (property("presetEventOpen").toBool())
+        return;
     m_remainingTime-=0.1;
     if(m_remainingTime<=0){
         m_remainingTime=0;
         m_timer->stop();// 时间到了，停止定时器
-        //关闭整个界面，变灰无法使用
-        this->setEnabled(false);
-        QMessageBox::information(this, "注意","复习时间到了！");
-        this->close();
+        ui->TimeLine->setValue(0);
+        ui->Time->setText("0.0s");
+        m_features->stop();
+        showGameFinishedDialog(this, tr("期末周结束"), m_features->scoreSummary());
         return;
 
     }
@@ -70,7 +77,7 @@ void EasyGame::updateTimeline(){
             p2=lowest[2];
         }
         else{
-            p2-=0.1;
+            p2-=1;
         }
     }
 

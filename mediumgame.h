@@ -7,6 +7,7 @@
 namespace Ui {
 class MediumGame;
 }
+class PresetGameFeatures;
 
 class MediumGame : public QDialog
 {
@@ -22,25 +23,26 @@ private slots:
     void on_review2_clicked();
     void on_review3_clicked();
     void on_review4_clicked();
-    void on_review5_clicked(); // 新增科目5
-    void on_review6_clicked(); // 新增科目6
+    void on_review5_clicked();
+    void on_review6_clicked();
 
 private:
     Ui::MediumGame *ui;
 
     QTimer *m_timer;
-    double m_totalTime = 60.0;
+    PresetGameFeatures *m_features = nullptr;
+    double m_totalTime = 45.0;
     double m_remainingTime;
 
     double my_delay1 = 0.0;
     double my_delay2 = 0.0;
     double my_delay3 = 0.0;
     double my_delay4 = 0.0;
-    double my_delay5 = 0.0; // 新增
-    double my_delay6 = 0.0; // 新增
+    double my_delay5 = 0.0;
+    double my_delay6 = 0.0;
 
     // 数组大小扩大到 7，方便使用下标 1~6
-    int lowest[7] = {0, 0, 0, 0, 0, 0, 0};
+    int lowest[7] = {50, 55, 55, 45, 45, 40, 40};
 };
 
 #endif // MEDIUMGAME_H

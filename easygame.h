@@ -7,6 +7,7 @@
 namespace Ui {
 class EasyGame;
 }
+class PresetGameFeatures;
 
 class EasyGame : public QDialog
 {
@@ -30,6 +31,7 @@ private slots:
 private:
     Ui::EasyGame *ui;
     QTimer *m_timer;
+    PresetGameFeatures *m_features = nullptr;
     double m_remainingTime;
     const double m_totalTime=30.0;
 

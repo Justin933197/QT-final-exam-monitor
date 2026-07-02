@@ -4,6 +4,7 @@
 #include "ui_easygame.h"
 #include "mediumgame.h"
 #include "hardgame.h"
+#include "gamestyle.h"
 
 ChooseWindow::ChooseWindow(QWidget *parent) :
     QMainWindow(parent),
@@ -11,6 +12,10 @@ ChooseWindow::ChooseWindow(QWidget *parent) :
 {
     ui->setupUi(this); // 初始化界面
     this->setWindowTitle("选择游戏模式");
+    applySelectionWindowStyle(
+        this, tr("选择预设难度"),
+        tr("难度越高，科目越多、遗忘越快，复习安排也更紧张。"),
+        {ui->EasyButton, ui->MiddleButton, ui->HardButton});
 }
 
 ChooseWindow::~ChooseWindow()

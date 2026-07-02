@@ -7,6 +7,7 @@
 namespace Ui {
 class HardGame;
 }
+class PresetGameFeatures;
 
 class HardGame : public QDialog
 {
@@ -22,15 +23,16 @@ private slots:
     void on_review2_clicked();
     void on_review3_clicked();
     void on_review4_clicked();
-    void on_review5_clicked(); // 5
-    void on_review6_clicked(); // 6
-    void on_review7_clicked(); // 7
-    void on_review8_clicked(); // 8
+    void on_review5_clicked();
+    void on_review6_clicked();
+    void on_review7_clicked();
+    void on_review8_clicked();
 
 private:
     Ui::HardGame *ui;
 
     QTimer *m_timer;
+    PresetGameFeatures *m_features = nullptr;
     double m_totalTime = 60.0;
     double m_remainingTime;
 
@@ -44,7 +46,7 @@ private:
     double my_delay8 = 0.0;
 
     // 数组大小扩大到 9，方便使用下标 1~8
-    int lowest[9] = {0, 0, 0, 0, 0, 0, 0, 0, 0};
+    int lowest[9] = {0, 60, 60, 55, 55, 50, 50, 40, 40};
 };
 
 #endif // HARDGAME_H
