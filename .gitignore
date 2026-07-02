@@ -1,0 +1,34 @@
+# Qt Creator
+*.pro.user
+*.pro.user.*
+
+.qtcreator/
+
+# Build
+build/
+build-*/
+
+# Qt cache
+.qmake.stash
+.qtc_clangd/
+
+# moc/uic/rcc
+moc_*.cpp
+moc_*.h
+ui_*.h
+qrc_*.cpp
+
+# Object
+*.o
+*.obj
+
+# Executable
+*.exe
+*.dll
+
+# Debug/Release
+debug/
+release/
+# Local temporary files
+tmp/
+.docx-render/
